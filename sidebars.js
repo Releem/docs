@@ -225,6 +225,7 @@ const sidebars = {
             'recommendations/query-optimization/enable',
             'recommendations/query-optimization/disable',
             'recommendations/query-optimization/prepared-statements',
+            'recommendations/query-optimization/ebpf-query-collection',
             'recommendations/query-optimization/automatic-schema-changes',
             'recommendations/query-optimization/schema-change-troubleshooting',
           ],
