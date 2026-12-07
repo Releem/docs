@@ -22,6 +22,10 @@ This limitation affects your ability to:
 - Get accurate optimization suggestions
 - Monitor query performance effectively
 
+## eBPF query collection
+
+On Linux hosts where the Releem Agent runs next to the database, the agent can collect prepared statements without application changes. See [eBPF Query Collection](/recommendations/query-optimization/ebpf-query-collection).
+
 ## Current Status
 
 We are in contact with the MariaDB development team regarding this limitation. You can follow the discussion in the [MariaDB developers mailing list](https://lists.mariadb.org/hyperkitty/list/developers@lists.mariadb.org/thread/3OP65GIDEOKZHQYN55ZGCNIPZDKOXU3V/).
