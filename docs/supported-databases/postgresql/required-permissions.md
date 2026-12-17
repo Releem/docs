@@ -50,7 +50,7 @@ WHERE rolname = 'releem';
 
 ## Query metrics with pg_stat_statements
 
-For self-managed PostgreSQL, install the `postgresql-contrib` package that matches the server version before enabling `pg_stat_statements`.
+For self-managed PostgreSQL on Linux, install the `postgresql-contrib` package that matches the server version before enabling `pg_stat_statements`. On Windows, [check that the module is available](/installation/postgresql/windows#enable-query-collection).
 
 Query performance metrics require `pg_stat_statements`. First inspect the existing `shared_preload_libraries` setting:
 
@@ -105,7 +105,7 @@ Repeat the grants for every monitored database and schema. They cover existing o
 
 These file changes apply to self-managed PostgreSQL. Amazon RDS and Aurora manage their own HBA configuration; restrict their security groups to the Agent instead.
 
-PostgreSQL uses the first matching `pg_hba.conf` record. Put a narrowly scoped rule in the correct order and verify the effective rules after reloading the configuration.
+PostgreSQL uses the first matching `pg_hba.conf` record. Put the narrowly scoped rule before any broader matching rule.
 
 For an Agent on the same host, permit only loopback with SCRAM authentication:
 
@@ -121,7 +121,7 @@ hostssl    all    releem    AGENT_IP/32    scram-sha-256
 
 For a remote connection, also set `listen_addresses` to the exact approved database interface, restrict the host firewall or cloud firewall to the exact Agent source address and PostgreSQL port, and validate the server certificate policy. The Agent installer's `RELEEM_PG_SSL_MODE=true` maps only to `sslmode=require`; it does not provide `verify-full` hostname and CA verification.
 
-After editing `pg_hba.conf`, reload PostgreSQL with your platform's approved procedure and verify that the intended rule—not a broader earlier rule—is the first matching rule.
+On Windows, edits to `pg_hba.conf` take effect for new connections immediately. On other self-managed platforms, reload PostgreSQL after editing the file. Open a new connection to verify that the intended rule is used. See the [PostgreSQL client authentication reference](https://www.postgresql.org/docs/18/auth-pg-hba-conf.html).
 
 ## AWS RDS and Aurora PostgreSQL {#aws-rds-and-aurora-postgresql}
 
@@ -148,4 +148,4 @@ Verify that `releem` can read `pg_stat_statements` in `postgres`. Restrict Postg
 
 Continue with [Install Releem for PostgreSQL on Linux](/installation/postgresql/linux) and choose automatic or manual account creation.
 
-For containers, use [PostgreSQL Docker installation](/installation/postgresql/docker). For a managed database, use [PostgreSQL AWS RDS and Aurora installation](/installation/postgresql/aws-rds).
+For Windows, use [Install Releem for PostgreSQL on Windows](/installation/postgresql/windows). For containers, use [PostgreSQL Docker installation](/installation/postgresql/docker). For a managed database, use [PostgreSQL AWS RDS and Aurora installation](/installation/postgresql/aws-rds).

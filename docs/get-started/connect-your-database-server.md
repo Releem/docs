@@ -14,7 +14,7 @@ Install the Releem Agent to connect your database server. Choose the exact datab
 4. Choose the database and deployment that match your server.
 5. Follow the linked installation guide.
 
-If **Add Server** provides a command for your selected database and environment, use that command. Otherwise, use the one-command example in the matching installation guide and replace its placeholders. Do not combine parameters from different database options.
+If **Add Server** provides a command for your selected database and environment, use that command. Otherwise, follow the matching installation guide and replace any placeholders with your values.
 
 <img src={require('../../assets/images/dashboard-add-server.png').default} alt="Releem Add Server popup" className="shadow-img" />
 
@@ -32,6 +32,7 @@ Choose the type of database server you are adding:
 - [PostgreSQL in Docker](/installation/postgresql/docker)
 - [MySQL on Windows](/installation/mysql/windows)
 - [MariaDB on Windows](/installation/mariadb/windows)
+- [PostgreSQL on Windows](/installation/postgresql/windows)
 - [MySQL on AWS RDS and Aurora MySQL](/installation/mysql/aws-rds)
 - [MariaDB on AWS RDS](/installation/mariadb/aws-rds)
 - [PostgreSQL on AWS RDS and Aurora PostgreSQL](/installation/postgresql/aws-rds)

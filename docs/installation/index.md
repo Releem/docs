@@ -22,6 +22,6 @@ Choose your database and installation environment.
 
 ## [PostgreSQL](/installation/postgresql)
 
-[Linux](/installation/postgresql/linux) · [Docker](/installation/postgresql/docker) · [AWS RDS and Aurora PostgreSQL](/installation/postgresql/aws-rds)
+[Linux](/installation/postgresql/linux) · [Windows](/installation/postgresql/windows) · [Docker](/installation/postgresql/docker) · [AWS RDS and Aurora PostgreSQL](/installation/postgresql/aws-rds)
 
 [View PostgreSQL installation options](/installation/postgresql)

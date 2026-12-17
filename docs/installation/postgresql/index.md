@@ -9,6 +9,7 @@ title: Install Releem for PostgreSQL
 Choose where you want to run the Releem Agent.
 
 - [Linux](/installation/postgresql/linux)
+- [Windows](/installation/postgresql/windows)
 - [Docker](/installation/postgresql/docker)
 - [AWS RDS and Aurora PostgreSQL](/installation/postgresql/aws-rds)
 
