@@ -153,19 +153,12 @@ The `releem-agent` service is **Running**, the Dashboard shows **Agent Status: C
 
 ## Verify the installation
 
-1. Confirm the Agent service is running and the Dashboard shows a current data timestamp or recently updated metrics.
+1. Confirm the Agent service is running and the Dashboard shows a current data timestamp or recently updated metrics. If either check fails, review the [Windows Agent logs](/installation/manage-the-releem-agent/logs?platform=windows).
 2. Run a query in a monitored database. Confirm new query data in [Query Analytics](/dashboard/query-analytics) after the Agent collects it.
-3. In a maintenance window, run `Start-ScheduledTask -TaskName 'ReleemAgentUpdate'`. If a newer release is available, this updates the Agent immediately.
-4. After the task finishes, confirm `LastTaskResult` is `0` and the Agent service is still **Running**.
-
-   ```powershell
-   Get-ScheduledTaskInfo -TaskName 'ReleemAgentUpdate'
-   Get-Service -Name 'releem-agent'
-   ```
 
 ## Troubleshooting
 
 - If **PostgreSQL fails to restart**, check its log, restore the configuration backup, and restart the same PostgreSQL service. Confirm the database accepts connections before you retry.
-- If **the Agent does not connect**, review the output from `& $agent -f`, check access to `releem.conf`, and retest the loopback connection as `releem`. If the service was installed but failed to start, retry the start command after fixing the reported issue.
+
 - If **query data is missing**, check that `pg_stat_statements` is in the effective preload list and that `releem` can query the view in `postgres`. Confirm `compute_query_id` is `auto` or `on` and `query_optimization=true` is set in `releem.conf`.
-- If **the update task fails**, check `C:\ProgramData\ReleemAgent\releem-mysqlconfigurer.log` for the error. Check that the task can run the script under your Windows PowerShell execution policy before retrying.
+- If **the update task fails**, check the [Windows updater log](/installation/manage-the-releem-agent/logs?platform=windows) for the error. Check that the task can run the script under your Windows PowerShell execution policy before retrying.

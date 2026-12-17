@@ -78,7 +78,7 @@ After you complete a supported installation method, the Dashboard should show **
 
 ## Verify the installation
 
-Confirm both the Agent connection and current metrics in the Dashboard. If either is missing, check the [Agent logs](/installation/manage-the-releem-agent/logs).
+Confirm both the Agent connection and current metrics in the Dashboard. If either is missing, check the [Windows Agent logs](/installation/manage-the-releem-agent/logs?platform=windows).
 
 ## Troubleshooting
 

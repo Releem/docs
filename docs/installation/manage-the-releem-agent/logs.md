@@ -13,7 +13,7 @@ Choose the tab for the environment where the Releem Agent runs. Use the command 
 
 Before you share log output, review it for sensitive values and customer data, and remove anything you should not disclose.
 
-<Tabs>
+<Tabs queryString="platform">
   <TabItem value="debian" label="Debian" default>
     To check Releem Agent logs on Debian-based systems, use the following command:
 
@@ -32,6 +32,19 @@ Before you share log output, review it for sensitive values and customer data, a
     ```
 
     This will display all log entries related to Releem Agent in the system messages log.
+  </TabItem>
+
+  <TabItem value="windows" label="Windows">
+    In **Event Viewer**, open **Windows Logs → Application** and filter by the `releem-agent` event source. To read the 50 most recent Agent events from PowerShell, run the command below as Administrator.
+
+    ```powershell
+    Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'releem-agent' } -MaxEvents 50
+    ```
+
+    If you are troubleshooting an installation or update, check the log for the script you ran.
+
+    - `C:\ProgramData\ReleemAgent\releem-install.log` records runs of `install.ps1`, including when it installs an update.
+    - `C:\ProgramData\ReleemAgent\releem-mysqlconfigurer.log` records runs of `releem.ps1`, including its `-Update` mode.
   </TabItem>
 
   <TabItem value="aws-rds" label="AWS RDS">
