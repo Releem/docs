@@ -23,4 +23,19 @@ After your server is connected, use the [Dashboard](/dashboard) to review what R
 
 Use the search box or the navigation menu to find detailed installation, Agent-management, account, and database-optimization guidance.
 
+## Watch the MySQL walkthrough
+
+Follow the steps from creating your Releem account to connecting a self-managed MySQL server on Linux and applying your first recommended configuration. Then see how to compare query latency before and after the change under similar load.
+
+<iframe
+  title="Getting Started with Releem: Tune Your MySQL Configuration"
+  src="https://www.youtube-nocookie.com/embed/IniyqMYygy0"
+  loading="lazy"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allowFullScreen
+  style={{ width: '100%', aspectRatio: '16 / 9', minHeight: '200px', border: 0 }}
+/>
+
+[Watch the walkthrough on YouTube](https://youtu.be/IniyqMYygy0).
+
 <img src={require('../../assets/images/releem_dashboard.png').default} alt="Releem Dashboard" className="shadow-img" />
